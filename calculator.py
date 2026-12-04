@@ -15,5 +15,13 @@ def subtract(a: Number, b: Number) -> Number:
     return a - b
 
 
-def multiply(a, b):
+def multiply(a: Number, b: Number) -> Number:
+    """Return the product of two numeric values (rejecting booleans/strings)."""
+    if (
+        isinstance(a, bool)
+        or isinstance(b, bool)
+        or not isinstance(a, (int, float))
+        or not isinstance(b, (int, float))
+    ):
+        raise TypeError("multiply() expects int or float arguments")
     return a * b
